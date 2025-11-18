@@ -1,0 +1,418 @@
+---
+title: "Techniques de prompting pour l’IA générative"
+subtitle: "Découverte et pratique – Niveau 3ᵉ"
+author: " "
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    transition: fade
+    logo: "img/ia-logo.png"
+css: styles.css
+lang: fr
+---
+
+## C’est quoi un *prompt* ?
+
+Un **prompt**, c’est :
+
+- la consigne que tu donnes à une IA,
+- comme une question très précise à un adulte,
+- qui détermine la qualité de la réponse.
+
+Plus ton prompt est **clair et complet**,  
+plus la réponse a des chances d’être **utile**.
+
+---
+
+## Pourquoi apprendre à bien “prompter” ?
+
+- Pour **obtenir exactement ce que tu veux**
+- Pour éviter des réponses fausses ou à côté de la plaque
+- Pour faire des choses plus **créatives**
+- Pour **gagner du temps** dans tes devoirs
+
+---
+
+## Plan
+
+1. Niveau 1 : prompts **simples**  
+2. Niveau 2 : prompts **intermédiaires** (RCS, Few-shot, rôle & contexte)  
+3. Niveau 3 : prompts **avancés** (CoT, chaining, FMMCC, context injection)  
+4. Petit atelier pratique
+
+---
+
+# 🟦 Partie 1 – Les bases (niveau simple)
+
+## Technique 1 – Zero-Shot Prompting
+
+**Définition :**  
+L’IA répond **sans aucun exemple** et avec une consigne très simple.
+
+::: notes
+Zero-shot = on demande direct, sans démonstration ni exemple.
+:::
+
+**Exemple 1 (sciences)**
+
+> « Résume ce texte. »
+
+**Exemple 2 (créativité)**
+
+> « Donne-moi 5 idées d’histoires avec une collégienne. »
+
+➡️ Simple… mais résultat parfois **approximatif**.
+
+---
+
+## Technique 2 – Prompts simples structurés
+
+Caractéristiques :
+
+- 1 seule tâche
+- vocabulaire simple
+- pas de précisions sur le style / la longueur
+
+---
+
+**Exemple 1**
+
+> « Explique la photosynthèse. »
+
+**Exemple 2**
+
+> « Invente une blague sur les maths. »
+
+---
+
+## Limites du niveau simple
+
+Avec un prompt très simple, tu ne dis pas :
+
+- ton **niveau** (collégienne, adulte…),
+- le **style** (drôle, sérieux, scolaire),
+- la **longueur**,
+- la **forme** (liste, texte, dialogue…).
+
+Résultat :
+
+- souvent “correct”,  
+- mais pas forcément **adapté à toi** ou à tes devoirs.
+
+➡️ On va enrichir les prompts 👇
+
+---
+
+# 🟩 Partie 2 – Niveau intermédiaire
+
+## RCS : Role – Context – Structure
+
+*(Concept-clé des vidéos Learn Day / Lab Day)*
+
+### R = Role (Rôle)
+
+Dire à l’IA **qui elle joue** :
+- professeur
+- coach
+- illustrateur
+- etc.
+
+### C = Context (Contexte)
+
+Expliquer **la situation** :
+- tu es en 3ᵉ,
+- tu as un contrôle,
+- tu as du mal avec un chapitre…
+
+### S = Structure
+
+Dire **comment organiser** la réponse :
+- liste à puces,
+- plan en 3 parties,
+- 10 phrases maximum, etc.
+
+---
+
+## Exemple complet RCS
+
+> **Rôle :** Tu es un professeur de sciences en collège.  
+> **Contexte :** Je suis en 3ᵉ et je révise la respiration.  
+> **Structure :** Explique en 8 phrases maximum et termine par un mini quiz de 3 questions.
+
+Ce que l’IA comprend :
+
+- *pour qui* elle écrit (élève de 3ᵉ),
+- *dans quel cadre* (révisions),
+- *sous quelle forme* (8 phrases + quiz).
+
+---
+
+## Technique 3 – Few-Shot Prompting
+
+**Définition :**  
+Tu donnes **un ou plusieurs exemples**, et l’IA copie le **format** ou le **style**.
+
+**Exemple 1 : cartes de révision**
+
+> Exemple :  
+> Q : Qu’est-ce qu’une cellule ?  
+> R : C’est la plus petite unité du vivant.  
+>
+> Crée maintenant 3 cartes de révision comme ça sur le cœur.
+
+---
+
+**Exemple 2 : style d’histoire**
+
+> Voici le début d’une histoire drôle :  
+> « Hier, au collège, un robot s’est trompé de salle… »  
+>
+> Continue l’histoire en gardant le **même ton** et le **même style**.
+
+---
+
+## Technique 4 – Role & Context Prompting
+
+Très proche de RCS, mais plus léger :
+
+- on précise **le rôle** de l’IA,
+- et **le contexte** de la demande.
+
+**Exemple 1**
+
+> « Tu es un coach scolaire.  
+> Je suis en 3ᵉ et j’ai du mal avec l’organisation.  
+> Donne-moi un planning simple de révisions pour le brevet sur 2 semaines. »
+
+---
+
+**Exemple 2**
+
+> « Tu es une illustratrice de BD.  
+> Propose 5 idées d’images sur le thème “robot au collège”,  
+> chacune décrite en 2 phrases. »
+
+---
+
+# 🟥 Partie 3 – Niveau avancé
+
+## Technique 5 – Chain-of-Thought (CoT)
+
+**Définition :**  
+Demander à l’IA d’**expliquer son raisonnement étape par étape**.
+
+**Exemple 1 – Équation**
+
+> « Explique étape par étape comment résoudre :  
+> 3x + 5 = 2x + 11.  
+> Donne chaque étape sur une ligne, avec une explication simple. »
+
+---
+
+**Exemple 2 – Rédaction**
+
+> « Explique ton raisonnement pour écrire une introduction  
+> d’exposé sur “L’IA au collège”.  
+> Décris les étapes une par une. »
+
+➡️ Tu vois **comment** l’IA “pense”.
+
+---
+
+## Technique 6 – Prompt Chaining (enchaînement)
+
+**Définition :**  
+Utiliser **plusieurs prompts successifs** pour construire un résultat complexe.
+
+**Exemple 1 – Histoire**
+
+1. « Propose-moi 3 idées d’histoires avec une collégienne et un robot. »
+2. « Développe l’idée n°2 en 300 mots. »
+3. « Réécris l’histoire au présent. »
+4. « Ajoute un dialogue entre la collégienne et le robot. »
+
+**Exemple 2 – Devoir de français**
+
+1. « Donne-moi un plan en 3 parties pour un texte argumentatif :  
+   “Faut-il utiliser l’IA pour faire ses devoirs ?” »
+2. « Rédige uniquement l’introduction. »
+3. « Propose 3 phrases possibles de conclusion. »
+
+---
+
+## Technique 7 – Vérification & amélioration
+
+**Définition :**  
+Demander à l’IA de **relire** et **améliorer** sa propre réponse.
+
+**Exemple 1**
+
+> « Relis ton texte et corrige les fautes.  
+> Puis simplifie le vocabulaire pour une élève de 3ᵉ. »
+
+---
+
+**Exemple 2**
+
+> « Vérifie que ta réponse fait bien 8 phrases maximum.  
+> Si ce n’est pas le cas, reformule pour respecter la contrainte. »
+
+➡️ Tu utilises l’IA comme un **relecteur**.
+
+---
+
+## Technique 8 – Schéma FMMCC
+
+Un moyen mnémotechnique pour structurer un prompt avancé :
+
+- **F**inalité : Quel est l’objectif ?  
+- **M**odalité : Quel type de tâche ? (résumer, expliquer, inventer…)  
+- **M**atériel : Sur quoi ? (texte, thème, données…)  
+- **C**ontraintes : Style, longueur, ton, niveau…  
+- **C**ritères : Ce qui doit absolument apparaître.
+
+---
+
+## Exemple FMMCC – Sciences
+
+> Finalité : Réviser.  
+> Modalité : Résumer.  
+> Matériel : Ce texte de SVT sur les volcans.  
+> Contraintes : 5 phrases, niveau 3ᵉ, style simple.  
+> Critères : Inclure une définition de “volcan” et un exemple de volcan connu.
+
+---
+
+👉 Prompt :
+
+> « Résume ce texte de SVT sur les volcans en 5 phrases,  
+> pour une élève de 3ᵉ, avec un style simple.  
+> Ta réponse doit obligatoirement contenir :  
+> 1) une définition de “volcan”,  
+> 2) un exemple de volcan connu. »
+
+---
+
+## Exemple FMMCC – Français
+
+> Finalité : Préparer un devoir.  
+> Modalité : Proposer un plan.  
+> Matériel : Sujet “L’IA est-elle une bonne chose pour les collégiens ?”.  
+> Contraintes : Plan en 3 parties, titres courts.  
+> Critères : au moins 1 argument “pour” et 1 argument “contre”.
+
+
+---
+
+👉 Prompt :
+
+> « Propose un plan détaillé en 3 parties pour un texte argumentatif  
+> sur : “L’IA est-elle une bonne chose pour les collégiens ?”.  
+> Donne uniquement les titres et sous-titres, avec au moins  
+> un argument “pour” et un argument “contre”. »
+
+---
+
+## Technique 9 – Context Injection  
+*(La parabole du chef de cuisine)*
+
+**Idée :**  
+Donner à l’IA **toutes les informations importantes AVANT** qu’elle ne réponde.
+
+C’est comme parler à un **chef de cuisine** :
+
+- Si tu dis juste : « Fais-moi un repas parfait »,  
+  le chef ne sait pas : pour qui ? quel budget ? quelles allergies ?…
+
+---
+
+- Si tu ajoutes le contexte avant, c’est beaucoup plus clair :  
+  « Tu cuisines pour une collégienne de 14 ans,  
+  qui aime les plats simples, pas trop épicés,  
+  pour un dîner rapide, budget petit. »
+
+➡️ Plus le contexte est riche, plus le “plat” (la réponse) est adapté.
+
+---
+
+## Exemple Context Injection – Sciences
+
+> **Contexte injecté :**  
+> « Tu écris pour une élève de 3ᵉ qui prépare un contrôle de SVT.  
+> Elle a du mal à comprendre le rôle du cœur.  
+> Elle aime les explications courtes avec des images mentales simples. »  
+>
+> **Tâche :**  
+> « Explique le rôle du cœur en 8 phrases maximum. »
+
+---
+
+## Exemple Context Injection – Histoire
+
+> **Contexte injecté :**  
+> « Tu expliques l’IA à une collégienne de 3ᵉ qui n’aime pas trop l’informatique,  
+> mais qui aime les histoires et les exemples concrets. »  
+>
+> **Tâche :**  
+> « Raconte en une dizaine de phrases l’histoire de l’IA  
+> comme si c’était l’histoire d’un personnage,  
+> depuis les années 1950 jusqu’aux IA génératives d’aujourd’hui. »
+
+---
+
+## Itération : le vrai super-pouvoir
+
+Dans les formations de prompt engineering, on insiste sur :
+
+> **Le premier prompt n’est pas le dernier.**
+
+1. Tu testes un prompt.
+2. Tu regardes le résultat.
+3. Tu modifies le prompt (plus clair, plus précis).
+4. Tu relances.
+
+C’est normal de **tâtonner**.  
+On devient meilleur en **pratiquant**.
+
+---
+
+## Récapitulatif visuel
+
+- **Zero-Shot** : demande simple  
+- **Few-Shot** : avec exemples  
+- **RCS** : rôle + contexte + structure  
+- **Role & Context** : préciser *qui* + *situation*  
+- **CoT** : raisonnement étape par étape  
+- **Prompt Chaining** : plusieurs prompts enchaînés  
+- **FMMCC** : objectif + tâche + support + contraintes + critères  
+- **Context Injection** : bien “nourrir” l’IA avant  
+- **Amélioration** : relecture et correction par l’IA
+
+---
+
+## Atelier pratique
+
+1. Choisis un sujet qui t’intéresse :
+   - un chapitre de cours,
+   - une histoire à inventer,
+   - une fiche de révision.
+2. Écris un **prompt simple**.
+3. Transforme-le en **prompt intermédiaire** (RCS, Few-shot).
+4. Transforme-le en **prompt avancé** (CoT, chaining, FMMCC, context injection).
+5. Compare les résultats et note ce qui change.
+
+---
+
+## Conclusion
+
+Bien “prompter”, c’est :
+
+- donner de la **précision**,  
+- **structurer** la demande,  
+- **guider** l’IA,  
+- **itérer** jusqu’à obtenir ce que tu veux.
+
+C’est une vraie compétence du futur :  
+on devient meilleur en **s’entraînant**.
+

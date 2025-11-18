@@ -1,0 +1,10 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.quarto
+
+/.quarto/
+
+/prompt_stage_naela_files/
+prompt_stage_naela.html
